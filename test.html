@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
+  <title>Test Hub — Hactitrack</title>
+  <style>
+    :root {
+      --bg: #080c0b;
+      --card: #101816;
+      --border: #1e352e;
+      --text: #eaf7f2;
+      --muted: #8ea9a0;
+      --green: #00e699;
+      --cyan: #22d3ee;
+      --gh: #27332f;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px 16px 56px;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; }
+    .hero {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      background: linear-gradient(180deg, rgba(0,230,153,.14), rgba(16,24,22,.95));
+      margin-bottom: 16px;
+    }
+    .hero h1 { font-size: 1.55rem; margin-bottom: 4px; }
+    .hero p { color: var(--muted); font-size: .92rem; }
+    .controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    .search {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+    }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab.active { background: var(--green); color: #052016; border-color: var(--green); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tag { font-size: .75rem; font-weight: 700; color: var(--green); text-transform: uppercase; }
+    .tag.java { color: var(--cyan); }
+    .desc { color: var(--muted); font-size: .9rem; flex: 1; }
+    .btns { display: flex; gap: 8px; margin-top: 6px; }
+    .btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: .88rem;
+    }
+    .mf { background: var(--green); color: #052016; }
+    .gh { background: var(--gh); color: var(--text); border: 1px solid #3c544c; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>Hactitrack Test Hub</h1>
+      <p>Bản chạy thử: tab lọc, tìm kiếm, link MediaFire &amp; tải trực tiếp GitHub</p>
+    </section>
+
+    <div class="controls">
+      <input id="q" class="search" type="search" placeholder="Tìm nhanh..." />
+      <div class="tabs">
+        <button class="tab active" data-cat="all">Tất cả</button>
+        <button class="tab" data-cat="bedrock">Bedrock</button>
+        <button class="tab" data-cat="java">Java</button>
+        <button class="tab" data-cat="gd">Geometry Dash</button>
+        <button class="tab" data-cat="tech">Tech</button>
+      </div>
+    </div>
+
+    <main id="grid" class="grid"></main>
+  </div>
+
+  <script>
+    const POSTS = [
+      {
+        title: "Addon Sinh Tồn (Test MediaFire)",
+        category: "bedrock",
+        desc: "Bản mẫu gắn link MediaFire cho người xem tải nhanh.",
+        mediafire: "https://www.mediafire.com/",
+        githubFile: ""
+      },
+      {
+        title: "Modpack FPS (Test Java)",
+        category: "java",
+        desc: "Bản mẫu mục Java kèm cả nút MediaFire và GitHub.",
+        mediafire: "https://www.mediafire.com/",
+        githubFile: "README.md"
+      },
+      {
+        title: "Tệp Trên Repo (Test GitHub)",
+        category: "tech",
+        desc: "Ví dụ file nhỏ lưu thẳng trên repo để tải trực tiếp.",
+        mediafire: "",
+        githubFile: "README.md"
+      }
+    ];
+
+    const LABEL = { bedrock: "Bedrock", java: "Java", gd: "Geometry Dash", tech: "Tech" };
+    let cat = "all";
+
+    function render() {
+      const q = document.getElementById("q").value.trim().toLowerCase();
+      const list = POSTS.filter(p =>
+        (cat === "all" || p.category === cat) &&
+        (p.title + " " + p.desc).toLowerCase().includes(q)
+      );
+      document.getElementById("grid").innerHTML = list.map(p => `
+        <article class="card">
+          <span class="tag ${p.category === "java" ? "java" : ""}">${LABEL[p.category]}</span>
+          <h2>${p.title}</h2>
+          <p class="desc">${p.desc}</p>
+          <div class="btns">
+            ${p.mediafire ? `<a class="btn mf" href="${p.mediafire}" target="_blank" rel="noopener">MediaFire</a>` : ""}
+            ${p.githubFile ? `<a class="btn gh" href="https://github.com/hactitrack755-ux/hactitrack755-ux.github.io/blob/main/${p.githubFile}" target="_blank" rel="noopener">Tải GitHub</a>` : ""}
+          </div>
+        </article>
+      `).join("") || `<p style="color:var(--muted)">Không có mục khớp.</p>`;
+    }
+
+    document.getElementById("q").oninput = render;
+    document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
+      document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+      t.classList.add("active");
+      cat = t.dataset.cat;
+      render();
+    });
+    render();
+  </script>
+</body>
+</html>
