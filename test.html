@@ -4,91 +4,262 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google" content="notranslate" />
-  <title>Test Hub — Hactitrack</title>
+  <title>Hactitrack Hub</title>
   <style>
     :root {
-      --bg: #080c0b;
-      --card: #101816;
-      --border: #1e352e;
-      --text: #eaf7f2;
-      --muted: #8ea9a0;
-      --green: #00e699;
+      --bg-top: #072638;
+      --bg-mid: #0c3b52;
+      --bg-bot: #10556e;
+      --card: rgba(255, 255, 255, 0.10);
+      --card-hover: rgba(255, 255, 255, 0.16);
+      --border: rgba(165, 243, 252, 0.28);
+      --text: #f0fdff;
+      --muted: #bae6fd;
       --cyan: #22d3ee;
-      --gh: #27332f;
+      --cyan-bright: #67e8f9;
+      --ink: #042433;
+      --gh: rgba(4, 36, 51, 0.58);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       color: var(--text);
-      padding: 20px 16px 56px;
+      min-height: 100vh;
+      padding: 24px 16px 64px;
+      background: linear-gradient(160deg, var(--bg-top), var(--bg-mid) 52%, var(--bg-bot));
+      background-attachment: fixed;
+      line-height: 1.5;
     }
-    .wrap { max-width: 920px; margin: 0 auto; }
+
+    .wrap { max-width: 940px; margin: 0 auto; }
+
+    /* Header */
     .hero {
+      text-align: center;
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      background: linear-gradient(180deg, rgba(0,230,153,.14), rgba(16,24,22,.95));
-      margin-bottom: 16px;
+      border-radius: 20px;
+      padding: 28px 20px 24px;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(7, 38, 56, 0.52));
+      margin-bottom: 18px;
+      animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-    .hero h1 { font-size: 1.55rem; margin-bottom: 4px; }
-    .hero p { color: var(--muted); font-size: .92rem; }
-    .controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    .avatar {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 3px solid var(--cyan-bright);
+      background: rgba(4, 36, 51, 0.72);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--cyan-bright);
+      margin-bottom: 10px;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(4, 36, 51, 0.35);
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .hero h1 { font-size: 1.68rem; margin-bottom: 6px; letter-spacing: 0.2px; }
+    .hero p { color: var(--muted); font-size: 0.94rem; margin-bottom: 16px; }
+
+    .socials {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .social-btn {
+      text-decoration: none;
+      color: var(--text);
+      background: rgba(4, 36, 51, 0.45);
+      border: 1px solid var(--border);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: transform 0.16s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .social-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--cyan-bright);
+      background: rgba(34, 211, 238, 0.2);
+    }
+
+    /* Search & Tabs */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 20px;
+      animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+    }
     .search {
       width: 100%;
-      padding: 11px 14px;
-      border-radius: 10px;
+      padding: 12px 15px;
+      border-radius: 12px;
       border: 1px solid var(--border);
-      background: var(--card);
+      background: rgba(4, 36, 51, 0.52);
       color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
+    .search::placeholder { color: rgba(186, 230, 253, 0.72); }
+    .search:focus {
+      border-color: var(--cyan-bright);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.24);
+    }
+
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
     .tab {
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--muted);
-      padding: 8px 13px;
-      border-radius: 9px;
+      padding: 8px 14px;
+      border-radius: 10px;
       font-weight: 700;
+      font-size: 0.9rem;
       cursor: pointer;
+      transition: transform 0.16s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
-    .tab.active { background: var(--green); color: #052016; border-color: var(--green); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
-    .card {
+    .tab:hover {
+      transform: translateY(-1px);
+      color: var(--text);
+      border-color: var(--cyan-bright);
+    }
+    .tab:active { transform: scale(0.97); }
+    .tab.active {
+      background: var(--cyan);
+      color: var(--ink);
+      border-color: var(--cyan-bright);
+      box-shadow: 0 6px 18px rgba(34, 211, 238, 0.28);
+    }
+
+    /* Posts Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 16px;
+    }
+    .post {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 15px;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: cardIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: calc(var(--i, 0) * 55ms);
+      transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+    }
+    .post:hover {
+      transform: translateY(-3px);
+      background: var(--card-hover);
+      border-color: var(--cyan-bright);
+    }
+    .post img {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      background: rgba(4, 36, 51, 0.45);
+      display: block;
+    }
+    .body {
+      padding: 16px;
       display: flex;
       flex-direction: column;
       gap: 8px;
+      flex: 1;
     }
-    .tag { font-size: .75rem; font-weight: 700; color: var(--green); text-transform: uppercase; }
-    .tag.java { color: var(--cyan); }
-    .desc { color: var(--muted); font-size: .9rem; flex: 1; }
-    .btns { display: flex; gap: 8px; margin-top: 6px; }
+    .tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--cyan-bright);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+    .body h2 { font-size: 1.1rem; }
+    .desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+      white-space: pre-line;
+      flex: 1;
+    }
+    .btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
     .btn {
       flex: 1;
       text-align: center;
       text-decoration: none;
       padding: 10px 12px;
-      border-radius: 9px;
+      border-radius: 10px;
       font-weight: 700;
-      font-size: .88rem;
+      font-size: 0.88rem;
+      transition: transform 0.16s ease, filter 0.2s ease, border-color 0.2s ease;
     }
-    .mf { background: var(--green); color: #052016; }
-    .gh { background: var(--gh); color: var(--text); border: 1px solid #3c544c; }
+    .btn:active { transform: scale(0.97); }
+    .mf { background: var(--cyan); color: var(--ink); }
+    .mf:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .gh { background: var(--gh); color: var(--text); border: 1px solid var(--border); }
+    .gh:hover { border-color: var(--cyan-bright); transform: translateY(-1px); }
+
+    .empty {
+      color: var(--muted);
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 16px;
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      color: var(--muted);
+      font-size: 0.84rem;
+      opacity: 0.88;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero, .controls, .post, .tab, .btn, .social-btn {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <section class="hero">
-      <h1>Hactitrack Test Hub</h1>
-      <p>Bản chạy thử: tab lọc, tìm kiếm, link MediaFire &amp; tải trực tiếp GitHub</p>
-    </section>
+    <header class="hero">
+      <!-- Muốn gắn ảnh đại diện, upload logo.png vào repo rồi thay HT bằng <img src="logo.png" alt="Logo" /> -->
+      <div class="avatar">HT</div>
+      <h1>Hactitrack Hub</h1>
+      <p>Bài đăng kèm ảnh, link MediaFire &amp; tải trực tiếp từ GitHub</p>
+      <div class="socials">
+        <!-- Thay link kênh thật của bạn vào 2 dòng dưới -->
+        <a class="social-btn" href="https://www.youtube.com/" target="_blank" rel="noopener">▶ YouTube</a>
+        <a class="social-btn" href="https://www.tiktok.com/" target="_blank" rel="noopener">♪ TikTok</a>
+        <a class="social-btn" href="https://github.com/hactitrack755-ux" target="_blank" rel="noopener">★ GitHub</a>
+      </div>
+    </header>
 
     <div class="controls">
-      <input id="q" class="search" type="search" placeholder="Tìm nhanh..." />
+      <input id="q" class="search" type="search" placeholder="Tìm nhanh bài đăng, mod, addon..." />
       <div class="tabs">
         <button class="tab active" data-cat="all">Tất cả</button>
         <button class="tab" data-cat="bedrock">Bedrock</button>
@@ -99,63 +270,117 @@
     </div>
 
     <main id="grid" class="grid"></main>
+
+    <footer>
+      File dung lượng lớn lưu trên MediaFire • File nhỏ tải trực tiếp trên GitHub
+    </footer>
   </div>
 
   <script>
-    const POSTS = [
+    const OWNER = "hactitrack755-ux";
+    const REPO = "hactitrack755-ux.github.io";
+    const BRANCH = "main";
+    const RAW_BASE = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/`;
+    const BLOB_BASE = `https://github.com/${OWNER}/${REPO}/blob/${BRANCH}/`;
+    const LABELS = {
+      bedrock: "Bedrock",
+      java: "Java",
+      gd: "Geometry Dash",
+      tech: "Tech"
+    };
+
+    const FALLBACK_POSTS = [
       {
-        title: "Addon Sinh Tồn (Test MediaFire)",
+        title: "Addon Sinh Tồn (Mẫu)",
         category: "bedrock",
-        desc: "Bản mẫu gắn link MediaFire cho người xem tải nhanh.",
+        image: "",
+        desc: "Bài đăng mẫu gắn link MediaFire. Tạo file posts.json để cập nhật bài thật.",
         mediafire: "https://www.mediafire.com/",
         githubFile: ""
       },
       {
-        title: "Modpack FPS (Test Java)",
+        title: "Modpack FPS (Mẫu)",
         category: "java",
-        desc: "Bản mẫu mục Java kèm cả nút MediaFire và GitHub.",
+        image: "",
+        desc: "Bài đăng mẫu mục Java kèm cả nút MediaFire và tải trực tiếp GitHub.",
         mediafire: "https://www.mediafire.com/",
         githubFile: "README.md"
       },
       {
-        title: "Tệp Trên Repo (Test GitHub)",
+        title: "Tệp Trên Repo (Mẫu)",
         category: "tech",
-        desc: "Ví dụ file nhỏ lưu thẳng trên repo để tải trực tiếp.",
+        image: "",
+        desc: "Ví dụ file nhỏ lưu thẳng trên repo GitHub để tải trực tiếp cho an toàn.",
         mediafire: "",
         githubFile: "README.md"
       }
     ];
 
-    const LABEL = { bedrock: "Bedrock", java: "Java", gd: "Geometry Dash", tech: "Tech" };
-    let cat = "all";
+    let posts = [];
+    let activeCat = "all";
+
+    function toUrl(val, base) {
+      if (!val) return "";
+      return /^https?:\/\//i.test(val) ? val : base + val.replace(/^\/+/, "");
+    }
+
+    async function loadPosts() {
+      try {
+        const res = await fetch("./posts.json?v=" + Date.now());
+        if (!res.ok) throw new Error("missing");
+        const data = await res.json();
+        posts = Array.isArray(data) && data.length ? data : FALLBACK_POSTS;
+      } catch {
+        posts = FALLBACK_POSTS;
+      }
+      render();
+    }
 
     function render() {
       const q = document.getElementById("q").value.trim().toLowerCase();
-      const list = POSTS.filter(p =>
-        (cat === "all" || p.category === cat) &&
-        (p.title + " " + p.desc).toLowerCase().includes(q)
-      );
-      document.getElementById("grid").innerHTML = list.map(p => `
-        <article class="card">
-          <span class="tag ${p.category === "java" ? "java" : ""}">${LABEL[p.category]}</span>
-          <h2>${p.title}</h2>
-          <p class="desc">${p.desc}</p>
-          <div class="btns">
-            ${p.mediafire ? `<a class="btn mf" href="${p.mediafire}" target="_blank" rel="noopener">MediaFire</a>` : ""}
-            ${p.githubFile ? `<a class="btn gh" href="https://github.com/hactitrack755-ux/hactitrack755-ux.github.io/blob/main/${p.githubFile}" target="_blank" rel="noopener">Tải GitHub</a>` : ""}
-          </div>
-        </article>
-      `).join("") || `<p style="color:var(--muted)">Không có mục khớp.</p>`;
+      const list = posts.filter(p => {
+        const okCat = activeCat === "all" || p.category === activeCat;
+        const okText = ((p.title || "") + " " + (p.desc || "")).toLowerCase().includes(q);
+        return okCat && okText;
+      });
+
+      const grid = document.getElementById("grid");
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty">Chưa có bài đăng nào khớp từ khóa.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map((p, i) => {
+        const img = toUrl(p.image, RAW_BASE);
+        const gh = toUrl(p.githubFile, BLOB_BASE);
+        return `
+          <article class="post" style="--i:${i}">
+            ${img ? `<img src="${img}" alt="${p.title || ""}" loading="lazy" />` : ""}
+            <div class="body">
+              <span class="tag">${LABELS[p.category] || p.category || "Bài đăng"}</span>
+              <h2>${p.title || ""}</h2>
+              <p class="desc">${p.desc || ""}</p>
+              <div class="btns">
+                ${p.mediafire ? `<a class="btn mf" href="${p.mediafire}" target="_blank" rel="noopener">MediaFire</a>` : ""}
+                ${gh ? `<a class="btn gh" href="${gh}" target="_blank" rel="noopener">Tải GitHub</a>` : ""}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
     }
 
-    document.getElementById("q").oninput = render;
-    document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
-      document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
-      t.classList.add("active");
-      cat = t.dataset.cat;
-      render();
+    document.getElementById("q").addEventListener("input", render);
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        render();
+      });
     });
-    render();
+
+    loadPosts();
   </script>
 </body>
 </html>
