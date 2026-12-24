@@ -129,6 +129,17 @@
     const BLOB_BASE = `https://github.com/${OWNER}/${REPO}/blob/${BRANCH}/`;
     const LABELS = { bedrock: "Bedrock", java: "Java", gd: "Geometry Dash", tech: "Tech" };
 
+    const FALLBACK_POSTS = [
+      {
+        title: "Addon Mẫu (Chưa có posts.json)",
+        category: "bedrock",
+        image: "",
+        desc: "Tạo file posts.json ở thư mục gốc repo để quản lý bài đăng thật.",
+        mediafire: "https://www.mediafire.com/",
+        githubFile: ""
+      }
+    ];
+
     let posts = [];
     let activeCat = "all";
 
@@ -141,9 +152,10 @@
       try {
         const res = await fetch("./posts.json?v=" + Date.now());
         if (!res.ok) throw new Error("missing");
-        posts = await res.json();
+        const data = await res.json();
+        posts = Array.isArray(data) ? data : FALLBACK_POSTS;
       } catch {
-        posts = [];
+        posts = FALLBACK_POSTS;
       }
       render();
     }
