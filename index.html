@@ -3,378 +3,115 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hactitrack — Tải Mod, Addon & Dự Án</title>
+  <title>Hactitrack — Bài Đăng & Tải File</title>
   <style>
     :root {
-      --bg: #0b0f0e;
-      --card: #121a18;
-      --card-hover: #172320;
-      --border: #20332e;
-      --text: #e9f5f0;
-      --muted: #93aba2;
-      --accent: #00e699;
-      --accent-dark: #00b87a;
-      --cyan: #22d3ee;
+      --bg: #090d0c; --card: #111917; --border: #1e332d;
+      --text: #eaf7f2; --muted: #8fa9a0; --accent: #00e699; --github: #2f3b37;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      padding: 20px 16px 60px;
-    }
-
-    .container { max-width: 960px; margin: 0 auto; }
-
-    /* Header */
-    header {
-      text-align: center;
-      padding: 32px 16px 24px;
-      background: linear-gradient(180deg, rgba(0, 230, 153, 0.1), transparent);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      margin-bottom: 24px;
-    }
-    .avatar {
-      width: 84px;
-      height: 84px;
-      border-radius: 50%;
-      border: 3px solid var(--accent);
-      background: #0e1412;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 32px;
-      font-weight: 800;
-      color: var(--accent);
-      margin-bottom: 12px;
-      overflow: hidden;
-    }
-    .avatar img { width: 100%; height: 100%; object-fit: cover; }
-    h1 { font-size: 1.8rem; margin-bottom: 6px; }
-    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 16px; }
-
-    .socials {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-    .social-btn {
-      text-decoration: none;
-      color: var(--text);
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      transition: 0.15s;
-    }
-    .social-btn:hover { border-color: var(--accent); color: var(--accent); }
-
-    /* Controls: Search + Filter Tabs */
-    .controls {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-    .search-box {
-      width: 100%;
-      padding: 12px 16px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 0.95rem;
-      outline: none;
-    }
-    .search-box:focus { border-color: var(--accent); }
-
-    .tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .tab {
-      background: var(--card);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-    .tab:hover { color: var(--text); border-color: var(--accent); }
-    .tab.active {
-      background: var(--accent);
-      color: #062117;
-      border-color: var(--accent);
-    }
-
-    /* Download Cards Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      transition: 0.15s;
-    }
-    .card:hover { background: var(--card-hover); border-color: #2f544a; }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .badge {
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(0, 230, 153, 0.15);
-      color: var(--accent);
-    }
-    .badge.java { background: rgba(34, 211, 238, 0.15); color: var(--cyan); }
-    .meta { font-size: 0.8rem; color: var(--muted); }
-    .card h2 { font-size: 1.1rem; }
-    .desc { color: var(--muted); font-size: 0.9rem; flex-grow: 1; }
-
-    .btn-row { display: flex; gap: 8px; margin-top: 6px; }
-    .dl-btn {
-      flex: 1;
-      text-align: center;
-      text-decoration: none;
-      background: var(--accent);
-      color: #062117;
-      font-weight: 700;
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 0.92rem;
-      transition: 0.15s;
-    }
-    .dl-btn:hover { background: var(--accent-dark); }
-    .guide-btn {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .guide-btn:hover { border-color: var(--accent); color: var(--accent); }
-
-    .empty {
-      text-align: center;
-      color: var(--muted);
-      padding: 40px 16px;
-      grid-column: 1 / -1;
-    }
-
-    footer {
-      text-align: center;
-      margin-top: 40px;
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-
-    /* Simple modal for install guide */
-    .modal-bg {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
-    }
-    .modal-bg.open { display: flex; }
-    .modal {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      max-width: 460px;
-      width: 100%;
-      padding: 20px;
-    }
-    .modal h3 { margin-bottom: 10px; color: var(--accent); }
-    .modal p { color: var(--text); font-size: 0.92rem; white-space: pre-line; margin-bottom: 16px; }
-    .close-btn {
-      width: 100%;
-      padding: 10px;
-      border: none;
-      border-radius: 10px;
-      background: var(--accent);
-      color: #062117;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); padding: 20px 16px 56px; }
+    .wrap { max-width: 920px; margin: 0 auto; }
+    header { text-align: center; padding: 22px 16px; border: 1px solid var(--border); border-radius: 16px; background: #0e1614; margin-bottom: 18px; }
+    header h1 { font-size: 1.55rem; margin-bottom: 6px; }
+    header p { color: var(--muted); font-size: 0.9rem; }
+    .bar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+    input { width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab { padding: 8px 13px; border-radius: 9px; border: 1px solid var(--border); background: var(--card); color: var(--muted); font-weight: 600; cursor: pointer; }
+    .tab.active { background: var(--accent); color: #052016; border-color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 16px; }
+    .post { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+    .post img { width: 100%; height: 170px; object-fit: cover; background: #0b110f; display: block; }
+    .body { padding: 15px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .tag { font-size: 0.78rem; font-weight: 700; color: var(--accent); text-transform: uppercase; }
+    .body h2 { font-size: 1.08rem; }
+    .desc { color: var(--muted); font-size: 0.9rem; flex: 1; white-space: pre-line; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+    .btn { flex: 1; text-align: center; text-decoration: none; padding: 10px 12px; border-radius: 9px; font-weight: 700; font-size: 0.88rem; }
+    .btn-mf { background: var(--accent); color: #052016; }
+    .btn-gh { background: var(--github); color: var(--text); border: 1px solid #3c524b; }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="wrap">
     <header>
-      <!-- Nếu muốn dùng ảnh đại diện, thay chữ HT bằng <img src="logo.png" alt="Logo" /> -->
-      <div class="avatar">HT</div>
       <h1>Hactitrack Hub</h1>
-      <p class="subtitle">Trang tổng hợp Addon, Mod Minecraft, Geometry Dash &amp; dự án công nghệ chính chủ</p>
-      <div class="socials">
-        <!-- Thay link kênh của bạn vào 2 dòng dưới -->
-        <a class="social-btn" href="https://www.youtube.com/" target="_blank" rel="noopener">▶ YouTube</a>
-        <a class="social-btn" href="https://www.tiktok.com/" target="_blank" rel="noopener">♪ TikTok</a>
-        <a class="social-btn" href="https://github.com/hactitrack755-ux" target="_blank" rel="noopener">★ GitHub</a>
-      </div>
+      <p>Bài đăng kèm ảnh, link MediaFire hoặc tải trực tiếp từ GitHub</p>
     </header>
 
-    <div class="controls">
-      <input id="search" class="search-box" type="text" placeholder="Tìm nhanh tên mod, addon, resource pack..." />
+    <div class="bar">
+      <input id="q" type="search" placeholder="Tìm bài đăng..." />
       <div class="tabs">
-        <button class="tab active" data-filter="all">Tất cả</button>
-        <button class="tab" data-filter="bedrock">Minecraft Bedrock</button>
-        <button class="tab" data-filter="java">Minecraft Java</button>
-        <button class="tab" data-filter="gd">Geometry Dash</button>
-        <button class="tab" data-filter="tech">Dự án Tech</button>
+        <button class="tab active" data-cat="all">Tất cả</button>
+        <button class="tab" data-cat="bedrock">Bedrock</button>
+        <button class="tab" data-cat="java">Java</button>
+        <button class="tab" data-cat="gd">Geometry Dash</button>
+        <button class="tab" data-cat="tech">Tech</button>
       </div>
     </div>
 
-    <main id="grid" class="grid"></main>
-
-    <footer>
-      Lưu ý: File dung lượng lớn được lưu trên MediaFire để tải nhanh hơn.
-    </footer>
-  </div>
-
-  <!-- Hộp hướng dẫn cài đặt -->
-  <div id="modalBg" class="modal-bg">
-    <div class="modal">
-      <h3 id="modalTitle">Hướng dẫn cài đặt</h3>
-      <p id="modalBody"></p>
-      <button id="closeModal" class="close-btn">Đóng</button>
-    </div>
+    <div id="grid" class="grid"></div>
   </div>
 
   <script>
-    // =======================================================
-    // KHU VỰC CẬP NHẬT DỮ LIỆU: CHỈ CẦN SỬA Ở ĐÂY
-    // category chọn 1 trong 4: "bedrock", "java", "gd", "tech"
-    // =======================================================
-    const ITEMS = [
-      {
-        title: "Resource Pack Đen Xanh (Demo)",
-        category: "bedrock",
-        version: "MC 1.21+",
-        size: "12 MB",
-        desc: "Gói giao diện và kết cấu tông đen/xanh lá nhẹ máy cho Minecraft Bedrock.",
-        link: "https://www.mediafire.com/",
-        guide: "1. Bấm Tải ngay để tải file .mcpack từ MediaFire.\n2. Mở trực tiếp file vừa tải bằng Minecraft Bedrock.\n3. Vào Settings → Global Resources → kích hoạt gói."
-      },
-      {
-        title: "Modpack Tối Ưu FPS (Demo)",
-        category: "java",
-        version: "Java 1.21",
-        size: "45 MB",
-        desc: "Bộ mod giúp tăng FPS mượt hơn cho máy cấu hình vừa và yếu.",
-        link: "https://www.mediafire.com/",
-        guide: "1. Tải file .zip từ MediaFire và giải nén.\n2. Chép các file .jar vào thư mục mods (khuyên dùng Prism Launcher).\n3. Khởi động game."
-      },
-      {
-        title: "Texture Pack Geometry Dash (Demo)",
-        category: "gd",
-        version: "GD 2.2",
-        size: "18 MB",
-        desc: "Bộ icon và màu sắc phong cách tối giản cho Geometry Dash.",
-        link: "https://www.mediafire.com/",
-        guide: "1. Tải file .zip từ MediaFire.\n2. Giải nén và chép đè vào thư mục Resources của game (nhớ sao lưu file gốc trước)."
-      }
-    ];
+    const REPO_RAW = "https://raw.githubusercontent.com/hactitrack755-ux/hactitrack755-ux.github.io/main/";
+    const REPO_BLOB = "https://github.com/hactitrack755-ux/hactitrack755-ux.github.io/blob/main/";
+    const LABEL = { bedrock: "Bedrock", java: "Java", gd: "Geometry Dash", tech: "Tech" };
+    let posts = [], cat = "all";
 
-    const CATEGORY_LABEL = {
-      bedrock: "Bedrock",
-      java: "Java",
-      gd: "Geometry Dash",
-      tech: "Tech"
-    };
+    function resolveImg(src) {
+      if (!src) return "";
+      return /^https?:\/\//i.test(src) ? src : REPO_RAW + src.replace(/^\/+/, "");
+    }
 
-    const grid = document.getElementById("grid");
-    const searchInput = document.getElementById("search");
-    const tabs = document.querySelectorAll(".tab");
-    const modalBg = document.getElementById("modalBg");
-    const modalTitle = document.getElementById("modalTitle");
-    const modalBody = document.getElementById("modalBody");
-    let currentFilter = "all";
+    async function init() {
+      const res = await fetch("./posts.json?t=" + Date.now());
+      posts = await res.json();
+      render();
+    }
 
     function render() {
-      const q = searchInput.value.trim().toLowerCase();
-      const filtered = ITEMS.filter(item => {
-        const matchCat = currentFilter === "all" || item.category === currentFilter;
-        const matchText =
-          item.title.toLowerCase().includes(q) ||
-          item.desc.toLowerCase().includes(q) ||
-          item.version.toLowerCase().includes(q);
-        return matchCat && matchText;
-      });
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div class="empty">Không tìm thấy bản nào khớp từ khóa.</div>`;
+      const q = document.getElementById("q").value.trim().toLowerCase();
+      const list = posts.filter(p =>
+        (cat === "all" || p.category === cat) &&
+        (p.title + " " + p.desc).toLowerCase().includes(q)
+      );
+      const grid = document.getElementById("grid");
+      if (!list.length) {
+        grid.innerHTML = `<p style="color:var(--muted)">Chưa có bài đăng nào.</p>`;
         return;
       }
-
-      grid.innerHTML = filtered.map((item, idx) => `
-        <article class="card">
-          <div class="card-top">
-            <span class="badge ${item.category === "java" ? "java" : ""}">
-              ${CATEGORY_LABEL[item.category] || item.category}
-            </span>
-            <span class="meta">${item.version} • ${item.size}</span>
-          </div>
-          <h2>${item.title}</h2>
-          <p class="desc">${item.desc}</p>
-          <div class="btn-row">
-            <a class="dl-btn" href="${item.link}" target="_blank" rel="noopener">⬇ Tải ngay</a>
-            <button class="guide-btn" onclick="openGuide(${ITEMS.indexOf(item)})">Cách cài</button>
-          </div>
-        </article>
-      `).join("");
+      grid.innerHTML = list.map(p => {
+        const imgUrl = resolveImg(p.image);
+        const ghUrl = p.githubFile
+          ? (/^https?:\/\//i.test(p.githubFile) ? p.githubFile : REPO_BLOB + p.githubFile.replace(/^\/+/, ""))
+          : "";
+        return `
+          <article class="post">
+            ${imgUrl ? `<img src="${imgUrl}" alt="${p.title}" loading="lazy" />` : ""}
+            <div class="body">
+              <span class="tag">${LABEL[p.category] || p.category}</span>
+              <h2>${p.title}</h2>
+              <p class="desc">${p.desc || ""}</p>
+              <div class="actions">
+                ${p.mediafire ? `<a class="btn btn-mf" href="${p.mediafire}" target="_blank" rel="noopener">MediaFire</a>` : ""}
+                ${ghUrl ? `<a class="btn btn-gh" href="${ghUrl}" target="_blank" rel="noopener">Tải GitHub</a>` : ""}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
     }
 
-    function openGuide(index) {
-      const item = ITEMS[index];
-      modalTitle.textContent = "Cách cài: " + item.title;
-      modalBody.textContent = item.guide || "Chưa có hướng dẫn chi tiết cho bản này.";
-      modalBg.classList.add("open");
-    }
-
-    document.getElementById("closeModal").onclick = () => modalBg.classList.remove("open");
-    modalBg.onclick = (e) => { if (e.target === modalBg) modalBg.classList.remove("open"); };
-
-    tabs.forEach(tab => {
-      tab.addEventListener("click", () => {
-        tabs.forEach(t => t.classList.remove("active"));
-        tab.classList.add("active");
-        currentFilter = tab.dataset.filter;
-        render();
-      });
+    document.getElementById("q").oninput = render;
+    document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
+      document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+      t.classList.add("active");
+      cat = t.dataset.cat;
+      render();
     });
-
-    searchInput.addEventListener("input", render);
-    render();
+    init();
   </script>
 </body>
 </html>
